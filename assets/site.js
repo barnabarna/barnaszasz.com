@@ -108,3 +108,20 @@
     });
   });
 })();
+
+// talks page: filter buttons; the chosen filter is kept in the address (#journalism etc.) so it can be shared
+(function () {
+  var bar = document.querySelector('.talk-filter'); if (!bar) return;
+  var btns = [].slice.call(bar.querySelectorAll('button')), talks = [].slice.call(document.querySelectorAll('.talk'));
+  var show = function (f) {
+    if (!btns.some(function (b) { return b.getAttribute('data-f') === f; })) f = 'all';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+    talks.forEach(function (t) { t.hidden = f !== 'all' && t.getAttribute('data-cat') !== f; });
+  };
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var f = b.getAttribute('data-f'); show(f);
+    try { history.replaceState(null, '', f === 'all' ? location.pathname + location.search : '#' + f); } catch (e) {}
+  }); });
+  show((location.hash || '').slice(1) || 'all');
+  window.addEventListener('hashchange', function () { show((location.hash || '').slice(1) || 'all'); });
+})();
