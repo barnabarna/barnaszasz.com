@@ -14,13 +14,17 @@
   // Images wait for their turn: only the picture on show (and the next one) is downloaded.
   function load(img) { if (!img || !img.hasAttribute('data-srcset')) return; img.setAttribute('srcset', img.getAttribute('data-srcset')); img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-srcset'); img.removeAttribute('data-src'); }
 
+  // Change an image's sizes only when the value really changes: re-setting it, even to the same value,
+  // makes the browser fetch the image again, which fires 'load' again and kept the page from ever finishing.
+  function setSizes(img, w) { var v = w + 'px'; if (img.getAttribute('sizes') !== v) img.setAttribute('sizes', v); }
+
   // Cover a box with an image, keeping its focal point as close to the centre as possible.
   function cover(img, boxW, boxH) {
     var d = (img.getAttribute('data-dims') || '').split('x'), f = (img.getAttribute('data-focal') || '0.5,0.5').split(',');
     var iw = +d[0] || img.naturalWidth, ih = +d[1] || img.naturalHeight; if (!iw || !ih || !boxW || !boxH) return;
     var s = Math.max(boxW / iw, boxH / ih), w = Math.ceil(iw * s), h = Math.ceil(ih * s);
     var x = Math.min(0, Math.max(boxW - w, boxW / 2 - w * (+f[0]))), y = Math.min(0, Math.max(boxH - h, boxH / 2 - h * (+f[1])));
-    img.style.width = w + 'px'; img.style.height = h + 'px'; img.style.left = Math.round(x) + 'px'; img.style.top = Math.round(y) + 'px'; img.sizes = w + 'px';
+    img.style.width = w + 'px'; img.style.height = h + 'px'; img.style.left = Math.round(x) + 'px'; img.style.top = Math.round(y) + 'px'; setSizes(img, w);
   }
 
   // Gallery pictures: same sums as the live site (whole-pixel box, unrounded picture).
@@ -29,7 +33,7 @@
     var iw = +d[0], ih = +d[1], bw = box.offsetWidth, bh = box.offsetHeight; if (!iw || !ih || !bw || !bh) return;
     var s = contain ? Math.min(bw / iw, bh / ih) : Math.max(bw / iw, bh / ih), w = iw * s, h = ih * s;
     var x = contain ? (bw - w) / 2 : Math.min(0, Math.max(bw - w, bw / 2 - w * (+f[0]))), y = contain ? (bh - h) / 2 : Math.min(0, Math.max(bh - h, bh / 2 - h * (+f[1])));
-    img.style.width = w.toFixed(3) + 'px'; img.style.height = h.toFixed(3) + 'px'; img.style.left = x.toFixed(4) + 'px'; img.style.top = y.toFixed(4) + 'px'; img.sizes = Math.ceil(w) + 'px';
+    img.style.width = w.toFixed(3) + 'px'; img.style.height = h.toFixed(3) + 'px'; img.style.left = x.toFixed(4) + 'px'; img.style.top = y.toFixed(4) + 'px'; setSizes(img, Math.ceil(w));
   }
 
   // homepage and section pages: full-screen slideshow
@@ -46,7 +50,7 @@
     var play = function () { clearInterval(timer); if (!frozen) timer = setInterval(function () { go(at + 1); }, 4000); };
     slides.forEach(function (s) {
       var img = s.querySelector('img'), done = function () { img.classList.remove('loading'); layout(); };
-      if (img.complete && img.getAttribute('src')) done(); else img.addEventListener('load', done);
+      if (img.complete && img.getAttribute('src')) done(); else img.addEventListener('load', done, { once: true });
       s.addEventListener('click', function (e) { if (!e.target.closest('a')) location.href = s.getAttribute('data-href'); });
     });
     layout(); go(fzIdx.length ? fzIdx[0] : 0); body.classList.add('loaded'); play();
