@@ -129,3 +129,15 @@
   show((location.hash || '').slice(1) || 'all');
   window.addEventListener('hashchange', function () { show((location.hash || '').slice(1) || 'all'); });
 })();
+
+// homepage intro: keep it a fixed distance below the name, which wraps onto two lines in narrow windows
+(function () {
+  var intro = document.querySelector('.intro'), name = document.querySelector('#logo h1'); if (!intro || !name) return;
+  var place = function () {
+    if (!document.body.classList.contains('intro-b') || window.innerWidth <= 768) { intro.style.top = ''; return; }
+    intro.style.top = ''; var want = Math.round(name.getBoundingClientRect().bottom + 36), css = intro.getBoundingClientRect().top;
+    if (want > css) intro.style.top = want + 'px';
+  };
+  place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
