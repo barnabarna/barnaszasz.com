@@ -82,10 +82,14 @@ ul[data-rte-list] li>*:first-child::before{display:inline-block;margin-left:-40p
 .block-image .cap-hover:hover figcaption{max-height:75%;opacity:1;visibility:visible}
 .block-image .cap-hover figcaption p{color:#bbb;margin:0 0 -5px;transition:margin-bottom .1s ease-out}
 .block-image .cap-hover:hover figcaption p{margin-bottom:0}
-.lightbox{position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;transition:opacity .2s;cursor:zoom-out}
+/* image zoom, measured from the live Squarespace site: 95% black, picture at 96% of the screen, thin close button at the 2% corner */
+.lightbox{position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.95);opacity:0;transition:opacity .2s;cursor:zoom-out}
 .lightbox.is-open{opacity:1}
-.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.lightbox-close{position:absolute;top:10px;right:14px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.lightbox-pad{position:absolute;inset:2%;display:grid;place-content:center;place-items:center}
+.lightbox img{display:block;width:auto;height:auto;max-width:96vw;max-height:96vh;object-fit:contain}
+.lightbox-close{position:absolute;top:2%;right:2%;width:20px;height:20px;padding:2px;box-sizing:content-box;border:0;background:none;color:#ccc;cursor:pointer;line-height:0}
+.lightbox-close:focus{outline:1px dotted #ccc;outline-offset:0}
+.lightbox-close svg{display:block;width:20px;height:20px}
 .block-video .video{position:relative;width:100%}
 .block-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .block-video .video-caption p{margin:0 0 1.6em}
@@ -155,8 +159,6 @@ body.index #topNav .main-nav li.active-link>a span{border-bottom-color:transpare
   #mobile-navigation>ul li{font-size:18px;line-height:44px;list-style:none}
   #mobile-navigation>ul li ul{position:relative;margin:0;padding:0 0 20px 20px;list-style:none}
   #mobile-navigation>ul li a{font-family:'Barlow Semi Condensed',Arial,Verdana,sans-serif;font-size:18px;font-weight:400;font-style:normal;letter-spacing:.23px;line-height:1em;text-transform:uppercase;color:#111;border-bottom:1px solid transparent;display:inline-block;box-sizing:border-box;height:100%;padding-bottom:3px;text-decoration:none;margin-left:20px}
-  #mobile-navigation .active-link>a{border-bottom-color:#111}
-  body.index #mobile-navigation .active-link>a{border-bottom-color:transparent}
   #mobile-navigation .social{margin-left:16px;margin-top:15px}
   .layout .col{float:none;width:auto!important}
   .layout .block-spacer{display:none}

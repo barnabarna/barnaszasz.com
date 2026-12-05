@@ -51,3 +51,13 @@ assets/site.css   all styles, with the measured values
 assets/site.js    menu, slideshows, galleries, image zoom
 assets/img        pictures
 sitemap.xml
+
+UPDATED ON DECEMBER 5, 2026
+- Same content as the live site on this date: added the December 7, 2026 Brussels talk and "w/ Liz Rosenthal
+  (Venice Immersive)" to the Berlin talk on the Talks page.
+- Search titles and descriptions as set on the live site the same day: homepage "Barna Szász | AR & XR storytelling,
+  immersive journalism", the new description, and no invisible spaces before "Barna Szász" in page titles.
+- The homepage now carries structured information about Barna for search engines and AI (not visible).
+- Checked pixel by pixel against the live site, desktop and phone, and corrected to match: slideshow every 4 seconds
+  (was 3.65), no underline on the current page in the phone menu, image zoom (95% black, same size, thin close button).
+  Remaining differences are the text changes approved on November 11. Tools: /Users/barna/Projects/site-copy-tools.

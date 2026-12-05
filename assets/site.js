@@ -43,7 +43,7 @@
       load(slides[at].querySelector('img')); load(slides[(at + 1) % slides.length].querySelector('img'));
       canvas.className = 'weight-' + (slides[at].getAttribute('data-weight') || 'dark');
     };
-    var play = function () { clearInterval(timer); if (!frozen) timer = setInterval(function () { go(at + 1); }, 3650); };
+    var play = function () { clearInterval(timer); if (!frozen) timer = setInterval(function () { go(at + 1); }, 4000); };
     slides.forEach(function (s) {
       var img = s.querySelector('img'), done = function () { img.classList.remove('loading'); layout(); };
       if (img.complete && img.getAttribute('src')) done(); else img.addEventListener('load', done);
@@ -91,9 +91,18 @@
     f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
     f.addEventListener('click', function (e) {
       e.preventDefault(); var src = f.querySelector('img'), box = doc.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Image');
-      var big = new Image(); big.srcset = src.getAttribute('srcset') || ''; big.sizes = '100vw'; big.src = src.currentSrc || src.src; big.alt = src.alt;
-      var x = doc.createElement('button'); x.type = 'button'; x.className = 'lightbox-close'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
-      box.appendChild(big); box.appendChild(x); body.appendChild(box); requestAnimationFrame(function () { box.classList.add('is-open'); });
+      // Squarespace offers the zoomed picture as 500w, 750w, 1000w, 1500w and 2500w versions, each at most the uploaded size,
+      // and sizes it 117vw on screens wider than 1024px (100vw otherwise). Because its 1500w and 2500w labels can point to a
+      // smaller file, the browser shows the picture smaller than the screen on wide screens. Same labels here, so the size matches.
+      var files = (src.getAttribute('srcset') || '').split(',').map(function (c) { c = c.trim().split(/\s+/); return { u: c[0], w: parseInt(c[1], 10) }; }).filter(function (c) { return c.u && c.w; }).sort(function (a, b) { return a.w - b.w; });
+      var big = new Image();
+      if (files.length) big.srcset = [500, 750, 1000, 1500, 2500].map(function (d) { var f = files.filter(function (c) { return c.w >= Math.min(d, files[files.length - 1].w); })[0]; return f.u + ' ' + d + 'w'; }).join(', ');
+      big.sizes = window.innerWidth > 1024 ? '117vw' : '100vw'; big.src = src.currentSrc || src.src; big.alt = src.alt;
+      big.className = (src.naturalWidth / src.naturalHeight) < (window.innerWidth / window.innerHeight) ? 'fill-height' : 'fill-width';
+      var pad = doc.createElement('div'); pad.className = 'lightbox-pad'; pad.appendChild(big);
+      var x = doc.createElement('button'); x.type = 'button'; x.className = 'lightbox-close'; x.setAttribute('aria-label', 'Close');
+      x.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+      box.appendChild(pad); box.appendChild(x); body.appendChild(box); requestAnimationFrame(function () { box.classList.add('is-open'); });
       var close = function () { box.remove(); doc.removeEventListener('keydown', key); }, key = function (ev) { if (ev.key === 'Escape') close(); };
       box.addEventListener('click', close); doc.addEventListener('keydown', key); x.focus();
     });
