@@ -116,7 +116,7 @@
   var show = function (f) {
     if (!btns.some(function (b) { return b.getAttribute('data-f') === f; })) f = 'all';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
-    talks.forEach(function (t) { t.hidden = f !== 'all' && t.getAttribute('data-cat') !== f; });
+    talks.forEach(function (t) { t.hidden = f !== 'all' && (' ' + t.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') < 0; });
   };
   btns.forEach(function (b) { b.addEventListener('click', function () {
     var f = b.getAttribute('data-f'); show(f);
