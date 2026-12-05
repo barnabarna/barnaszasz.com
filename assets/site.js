@@ -129,3 +129,27 @@
   show((location.hash || '').slice(1) || 'all');
   window.addEventListener('hashchange', function () { show((location.hash || '').slice(1) || 'all'); });
 })();
+
+// Header in narrow windows: when the menu wraps into rows, the name's first line is lined up with the top row
+// (its second line then matches the second row) instead of sitting between rows. Wide windows keep the original layout. Then the homepage intro is kept
+// a fixed distance below the name.
+(function () {
+  var ul = document.querySelector('#topNav .main-nav > .nav-wrapper > ul'), h1 = document.querySelector('#logo h1'), a = h1 && h1.querySelector('a');
+  var intro = document.querySelector('.intro'), social = document.getElementById('social');
+  var mid = function (el) { var r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+  var check = function () {
+    h1.style.marginTop = ''; document.body.classList.remove('nav-wrapped'); if (intro) intro.style.top = '';
+    if (window.innerWidth <= 768) return;
+    var items = ul.children, top = items[0].getBoundingClientRect().top;
+    if (items[items.length - 1].getBoundingClientRect().top - top > 5 || (social && social.getBoundingClientRect().top - top > 15)) {
+      document.body.classList.add('nav-wrapped');
+      var link = items[0].querySelector('span') || items[0];
+      var rg = document.createRange(); rg.selectNodeContents(a); var first = rg.getClientRects()[0];
+      h1.style.marginTop = (parseFloat(getComputedStyle(h1).marginTop) + mid(link) - (first.top + first.bottom) / 2) + 'px';
+    }
+    if (intro) { var want = Math.round(h1.getBoundingClientRect().bottom + 36); if (want > intro.getBoundingClientRect().top) intro.style.top = want + 'px'; }
+  };
+  if (!ul || !h1 || !a) return;
+  check(); window.addEventListener('resize', check); window.addEventListener('load', check);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+})();

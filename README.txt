@@ -61,3 +61,15 @@ UPDATED ON DECEMBER 5, 2026
 - Checked pixel by pixel against the live site, desktop and phone, and corrected to match: slideshow every 4 seconds
   (was 3.65), no underline on the current page in the phone menu, image zoom (95% black, same size, thin close button).
   Remaining differences are the text changes approved on November 11. Tools: /Users/barna/Projects/site-copy-tools.
+
+UPDATED ON DECEMBER 5, 2026 (evening)
+- Homepage: Barna's intro text top left under the name, on a soft shade (dark on dark photos, off-white on light ones).
+  Placement chosen by Barna and reviewed by a designer. Kept below the name in narrow windows (assets/site.js).
+- Homepage slideshow is now seven projects: Share, Kvöldvaka, If These Streets Could Talk (new off-white image made
+  from "pitch graphics 1 crop nobg.png"), Beyond Honey, Unprocess, We Don't Exist, Their Hardest Walk.
+  "Documentary Film" in the menu now goes to /documentaryfilm/ (the old homepage film slideshow).
+- Homepage title and description, About page opening and title, and the hidden structured data use the agreed intro.
+- The name no longer starts with two invisible spaces (padding instead). In narrow windows it wraps onto two lines that
+  line up with the menu rows.
+- LinkedIn icon next to every Instagram icon.
+- Style and script links carry ?v=DATE so browsers fetch new versions; change the date when site.css or site.js changes.
