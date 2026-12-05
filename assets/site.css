@@ -175,3 +175,4 @@ body.index #topNav .main-nav li.active-link>a span{border-bottom-color:transpare
 .talk-filter button[aria-pressed="true"]{border-bottom-color:#111}
 .talk-filter button:focus-visible{outline:1px dotted #111;outline-offset:3px}
 .talk[hidden]{display:none}
+.talk-note{display:block;margin-top:.15em;font-size:13px;line-height:1.5em;color:#777}
