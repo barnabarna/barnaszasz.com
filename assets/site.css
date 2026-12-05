@@ -193,3 +193,10 @@ body.intro-b .intro:before{content:'';position:fixed;z-index:-1;top:0;left:0;wid
   body.intro-b .intro{left:20px;right:20px;top:70px;width:auto;padding:0;font-size:14px;line-height:1.5em;background:none}
   body.intro-b .intro:before{width:100vw;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.68) 0,rgba(0,0,0,.6) 55%,rgba(0,0,0,.3) 78%,rgba(0,0,0,0) 100%)}
 }
+/* C (?v=c): no paragraph on the photos, one quiet line under the name */
+.tagline{display:none;color:#111}
+body.intro-c .intro{display:none}
+body.intro-c .tagline{display:block;margin:10px 0 0;padding-left:47px;font-family:'Barlow Semi Condensed',Arial,Verdana,sans-serif;font-size:15px;letter-spacing:1.2px;line-height:1.3em;text-transform:uppercase;transition:color .3s;text-shadow:0 0 6px rgba(0,0,0,.45)}
+body.intro-c .tagline span{padding:0 .35em}
+#canvas.weight-dark .tagline{color:#fff}
+@media only screen and (max-width:768px){body.intro-c .tagline{font-size:12px;letter-spacing:1px;margin-top:4px}}
